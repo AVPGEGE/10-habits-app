@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#000000">
+<title>10 Habits 10 Years</title>
+<meta name="claude:search" content="Pelacak kebiasaan harian bertema gelap. Ketuk kotak habit untuk menambah hitungan sampai target, atur sendiri daftar habit dan targetnya, lalu lihat progres tiap habit dalam grid kotak harian beserta streak. Mirip grafik kontribusi GitHub.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&display=swap">
+<link rel="stylesheet" href="style.css">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+</head>
+<body>
+<main>
+  <section class="view" id="view-today">
+    <header class="hero">
+      <div>
+        <p class="sub" id="dateLabel">Hari ini</p>
+        <h1><span id="doneCount">0</span><small> / <span id="habitTotal">0</span> selesai</small></h1>
+        <p class="sub"><b id="streakNow">0</b> hari berturut-turut</p>
+      </div>
+      <svg class="ring" viewBox="0 0 100 100" aria-hidden="true">
+        <circle cx="50" cy="50" r="42"/>
+        <circle id="ringFill" cx="50" cy="50" r="42" pathLength="100" stroke-dasharray="0 100"/>
+      </svg>
+    </header>
+    <nav class="week" id="week" aria-label="Pilih hari"></nav>
+    <div class="tiles" id="tiles"></div>
+    <p class="hint">Ketuk kotak untuk +1. Sudah penuh? Ketuk lagi untuk mengulang dari 0.</p>
+  </section>
+
+  <section class="view" id="view-insights">
+    <header class="hero"><div><p class="sub">Insights</p><h1>Jejakmu</h1></div></header>
+    <div class="summary" id="summary"></div>
+    <div id="habitGrids"></div>
+  </section>
+
+  <section class="view" id="view-setup">
+    <header class="hero"><div><p class="sub">Atur</p><h1>Habit kamu</h1></div></header>
+    <div id="habitList"></div>
+    <button class="btn wide" id="addHabit">+ Tambah habit</button>
+
+    <article class="card">
+      <h2>Backup data</h2>
+      <p class="muted">Data hanya tersimpan di browser ini. Export rutin supaya aman kalau browser dibersihkan atau ganti HP.</p>
+      <div class="row">
+        <button class="btn" id="exportCsv">Export CSV</button>
+        <label class="btn ghost">Import CSV<input id="importCsv" type="file" accept=".csv,text/csv" hidden></label>
+      </div>
+      <p class="muted small" id="storageStatus">Tersimpan di browser ini.</p>
+    </article>
+  </section>
+</main>
+
+<dialog id="editor">
+  <form id="editForm" method="dialog">
+    <h2 id="editTitle">Habit baru</h2>
+    <label>Nama<input id="fName" required maxlength="40" placeholder="Contoh: Minum air"></label>
+    <label>Catatan target<input id="fGoal" maxlength="60" placeholder="Contoh: 250 ml per gelas"></label>
+    <label>Berapa kali per hari?<input id="fTarget" type="number" min="1" max="99" value="1" inputmode="numeric"></label>
+    <div class="row">
+      <button class="btn" value="save">Simpan</button>
+      <button class="btn ghost" value="cancel" formnovalidate>Batal</button>
+      <button class="btn danger" id="fDelete" value="delete" formnovalidate>Hapus</button>
+    </div>
+  </form>
+</dialog>
+
+<nav class="tabs" aria-label="Menu utama">
+  <a href="#today" data-tab="today">Hari ini</a>
+  <a href="#insights" data-tab="insights">Insights</a>
+  <a href="#setup" data-tab="setup">Atur</a>
+</nav>
+<div class="toast" id="toast" role="status"></div>
+<script src="app.js"></script>
+<script>if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js");navigator.storage?.persist?.();</script>
+</body>
+</html>
