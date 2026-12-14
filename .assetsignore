@@ -1,6 +1,4 @@
 .git
-.wrangler
-node_modules
+.assetsignore
 wrangler.jsonc
 README.md
-.assetsignore
